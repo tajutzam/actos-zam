@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "cookies-session",
+  "title": "Cookies & Session Manager",
+  "description": "Manages authentication sessions and validates cookies for X, Instagram, and Threads.",
+  "version": "1.0.0",
+  "dockerfile": "../Dockerfile",
+  "defaultRunOptions": {
+    "memory": 1024,
+    "timeout": 3600
+  },
+  "input": "./input_schema.json"
+}

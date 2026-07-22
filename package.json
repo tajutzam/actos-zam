@@ -1,0 +1,31 @@
+{
+    "name": "CookiesCapture",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "description": "This is an example of a Crawlee project.",
+    "dependencies": {
+        "apify": "^3.7.2",
+        "crawlee": "^3.0.0",
+        "dotenv": "^17.4.2",
+        "playwright": "1.61.1",
+        "playwright-extra": "^4.3.6",
+        "puppeteer-extra-plugin-stealth": "^2.11.2"
+    },
+    "devDependencies": {
+        "@apify/tsconfig": "^0.2.0",
+        "@types/node": "^24.0.0",
+        "tsx": "^4.4.0",
+        "typescript": "~6.0.0"
+    },
+    "scripts": {
+        "start": "npm run start:dev",
+        "upload": "tsx src/upload.ts",
+        "start:prod": "node dist/main.js",
+        "start:dev": "tsx src/main.ts",
+       "build": "tsc --build --clean && tsc",
+        "test": "echo \"Error: oops, the actor has no tests yet, sad!\" && exit 1"
+    },
+    "author": "It's not you it's me",
+    "license": "ISC"
+}

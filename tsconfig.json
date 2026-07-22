@@ -1,0 +1,15 @@
+{
+    "extends": "@apify/tsconfig",
+    "compilerOptions": {
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "target": "ES2022",
+        "noUnusedLocals": false,
+        "lib": ["DOM"],
+        "skipLibCheck": true,
+        "noEmit": false,
+         "rootDir": "./src",
+         "outDir": "./dist"
+    },
+    "include": ["./src/**/*"]
+}

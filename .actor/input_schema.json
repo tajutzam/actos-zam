@@ -1,0 +1,45 @@
+{
+  "title": "Input untuk Cookies & Session Manager",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode Operasi",
+      "type": "string",
+      "description": "Pilih capture untuk login manual, validate untuk cek sesi harian.",
+      "enum": ["capture", "validate"],
+      "default": "validate"
+    },
+    "platform": {
+      "title": "Platform",
+      "type": "string",
+      "description": "Platform yang ingin dikelola.",
+      "enum": ["x", "instagram", "threads"],
+      "default": "x"
+    },
+    "storageKey": {
+      "title": "Storage Key",
+      "type": "string",
+      "description": "ID unik untuk menyimpan session (contoh: x-account-utama).",
+      "default": "default-session"
+    },
+    "username": {
+      "title": "Username (Opsional)",
+      "type": "string",
+      "description": "Username akun (hanya diisi jika menggunakan mode capture otomatis)."
+    },
+    "password": {
+      "title": "Password (Opsional)",
+      "type": "string",
+      "description": "Password akun (hanya diisi jika menggunakan mode capture otomatis).",
+      "editor": "hidden"
+    },
+    "headless": {
+      "title": "Headless Mode",
+      "type": "boolean",
+      "description": "Jalankan browser tanpa tampilan UI (disarankan true untuk server).",
+      "default": true
+    }
+  },
+  "required": ["mode", "platform", "storageKey"]
+}
