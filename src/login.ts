@@ -1,25 +1,21 @@
 import type { Page } from "playwright";
-import { loginX } from "./logins/x";
-import { loginInstagram } from "./logins/instagram";
-import { loginThreads } from "./logins/threads";
+import { loginX } from "./logins/x.js";
+import { loginInstagram } from "./logins/instagram.js";
+import { loginThreads } from "./logins/threads.js";
 
-/**
- * Fungsi utama yang memilih login handler berdasarkan nama platform.
- */
 export async function performLogin(
   page: Page,
   platformName: string,
   username: string,
   password: string,
-  phone?: string,
 ): Promise<boolean> {
   switch (platformName) {
     case "x":
-      return loginX(page, username, password, phone);
+      return loginX(page, username, password);
     case "instagram":
-      return loginInstagram(page, username, password, phone);
+      return loginInstagram(page, username, password);
     case "threads":
-      return loginThreads(page, username, password, phone);
+      return loginThreads(page, username, password);
     default:
       console.log(`  [!] No login handler for platform: ${platformName}`);
       return false;

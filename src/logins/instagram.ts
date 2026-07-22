@@ -1,14 +1,11 @@
 import type { Page } from "playwright";
-import { randomDelay } from "../utils";
+import { randomDelay } from "../utils.js";
 
-/**
- * Login ke Instagram.
- */
+
 export async function loginInstagram(
   page: Page,
   username: string,
   password: string,
-  phone?: string,
 ): Promise<boolean> {
   try {
     if (!page.url().includes("login")) {
@@ -20,7 +17,7 @@ export async function loginInstagram(
     }
 
     const usernameInput = await page.waitForSelector(
-      'input[name="email"], input[aria-label*="username" i], input[aria-label*="email" i], input[aria-label*="phone" i]',
+      'input[name="username"], input[name="email"], input[aria-label*="username" i], input[aria-label*="email" i], input[aria-label*="phone" i]',
       { timeout: 30000 },
     );
     if (!usernameInput) throw new Error("Username input not found");
@@ -29,7 +26,7 @@ export async function loginInstagram(
     await usernameInput.fill(username);
 
     const passwordInput = await page.waitForSelector(
-      'input[name="pass"], input[type="password"]',
+      'input[name="password"], input[name="pass"], input[type="password"]',
       { timeout: 50000 },
     );
     if (!passwordInput) throw new Error("Password input not found");
@@ -38,13 +35,9 @@ export async function loginInstagram(
     await passwordInput.fill(password);
     await randomDelay(500, 1200);
 
-    console.log(`  [IG] Clicking Log in...`);
-    const loginButton = await page.waitForSelector(
-      'button[type="submit"], div[role="button"]:has-text("Login"), div[role="button"]:has-text("Masuk"), div[role="button"]:has-text("Log in")',
-      { timeout: 10000 },
-    );
-    if (!loginButton) throw new Error("Login button not found");
-    await loginButton.click();
+    // Submitting login via Enter key to avoid dynamic button selection issues
+    console.log(`  [IG] Submitting login by pressing Enter...`);
+    await passwordInput.press('Enter');
 
     console.log(`  [IG] Waiting for navigation after login...`);
     await page
@@ -56,7 +49,7 @@ export async function loginInstagram(
     await randomDelay(2000, 4000);
 
     const saveInfoButton = await page
-      .waitForSelector('button:has-text("Not Now")', { timeout: 5000 })
+      .waitForSelector('button:has-text("Not Now"), button:has-text("Nanti Saja")', { timeout: 5000 })
       .catch(() => null);
 
     if (saveInfoButton) {
@@ -66,7 +59,7 @@ export async function loginInstagram(
     }
 
     const notifButton = await page
-      .waitForSelector('button:has-text("Not Now")', { timeout: 5000 })
+      .waitForSelector('button:has-text("Not Now"), button:has-text("Nanti Saja")', { timeout: 5000 })
       .catch(() => null);
 
     if (notifButton) {

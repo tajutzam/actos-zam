@@ -1,14 +1,10 @@
 import type { Page } from "playwright";
-import { randomDelay } from "../utils";
+import { randomDelay } from "../utils.js";
 
-/**
- * Login ke Threads.
- */
 export async function loginThreads(
   page: Page,
   username: string,
   password: string,
-  phone?: string,
 ): Promise<boolean> {
   try {
     console.log(`  [Threads] Navigating to login page...`);
@@ -43,13 +39,9 @@ export async function loginThreads(
     await passwordInput.fill(password);
     await randomDelay(500, 1200);
 
-    console.log(`  [Threads] Clicking Log in...`);
-    const loginButton = await page.waitForSelector(
-      'button[type="submit"], button:has-text("Log in"), div[role="button"]:has-text("Log in"), div[role="button"]:has-text("Log In")',
-      { timeout: 10000 },
-    );
-    if (!loginButton) throw new Error("Login button not found");
-    await loginButton.click();
+    // Submitting login via Enter key to avoid dynamic button selection issues
+    console.log(`  [Threads] Submitting login by pressing Enter...`);
+    await passwordInput.press('Enter');
 
     console.log(`  [Threads] Waiting for redirect back to Threads...`);
     await page
