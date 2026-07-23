@@ -20,6 +20,7 @@ const PLATFORMS = [
   { name: "x", key: "x-main", url: "https://x.com/home", loginUrl: "https://x.com/i/flow/login" },
   { name: "instagram", key: "ig-main", url: "https://www.instagram.com/", loginUrl: "https://www.instagram.com/accounts/login/" },
   { name: "threads", key: "threads-main", url: "https://www.threads.com/", loginUrl: "https://www.threads.com/login" },
+  { name: "tiktok", key: "tiktok-main", url: "https://www.tiktok.com/login", loginUrl: "https://www.tiktok.com/login" },
 ];
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });

@@ -2,6 +2,7 @@ import type { Page } from "playwright";
 import { loginX } from "./logins/x.js";
 import { loginInstagram } from "./logins/instagram.js";
 import { loginThreads } from "./logins/threads.js";
+import { loginTiktok } from "./logins/tiktok.js";
 
 export async function performLogin(
   page: Page,
@@ -16,6 +17,8 @@ export async function performLogin(
       return loginInstagram(page, username, password);
     case "threads":
       return loginThreads(page, username, password);
+    case "tiktok":
+      return loginTiktok(page, username, password);
     default:
       console.log(`  [!] No login handler for platform: ${platformName}`);
       return false;
@@ -37,6 +40,7 @@ export function getCredentials(
       usernameKey: "USERNAME_THREADS",
       passwordKey: "PASSWORD_THREADS",
     },
+    tiktok: { usernameKey: "USERNAME_TIKTOK", passwordKey: "PASSWORD_TIKTOK" },
   };
 
   const keys = credMap[platformName];
