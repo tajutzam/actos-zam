@@ -23,6 +23,7 @@
         "upload": "tsx src/upload.ts",
         "start:prod": "node dist/main.js",
         "start:dev": "tsx src/main.ts",
+        "scrape:tiktok": "tsx src/ScrapingTiktokByKeyword/scraper.ts",
        "build": "tsc --build --clean && tsc",
         "test": "echo \"Error: oops, the actor has no tests yet, sad!\" && exit 1"
     },
